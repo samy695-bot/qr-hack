@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Vérification en cours</title>
+<style>
+  body {
+    background-color: #0e1116;
+    color: #c9d1d9;
+    font-family: system-ui, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .box {
+    max-width: 420px;
+    border: 1px solid #30363d;
+    padding: 24px;
+    border-radius: 8px;
+    background: #161b22;
+  }
+  .status { color: #58a6ff; }
+  .ok { color: #3fb950; }
+  .hidden { display: none; }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <div id="step1">
+    <p class="status">Initialisation de la vérification…</p>
+    <p>Analyse de l’URL</p>
+    <p>Chargement des paramètres</p>
+    <p>Contrôle de sécurité</p>
+  </div>
+
+  <div id="step2" class="hidden">
+    <p class="ok">✔ Vérification terminée</p>
+    <p><strong>Aucune action effectuée.</strong></p>
+    <br>
+    <p>😂 <strong>C’était une blague.</strong></p>
+    <p>Tu viens de scanner un QR au hasard.</p>
+    <p style="opacity:0.7">(Rien ne s’est passé, promis.)</p>
+  </div>
+</div>
+
+<script>
+  setTimeout(() => {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+  }, 2800);
+</script>
+</body>
+</html>
